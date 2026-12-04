@@ -1,8 +1,8 @@
 # Reconstrucción PET 2D de baja dosis: FBP, EMV, U-Net y MAP-EM con prior de U-Net
 
-**IBM2101 – Imágenes Biomédicas, 2.º semestre 2026 · Proyecto final** · Integrantes: *(completar)*
+**IBM2101 – Imágenes Biomédicas, 2.º semestre 2026 · Proyecto final** · Integrantes: Isidora Albornoz, Elena Bascou, Mariana Ovalle, Florencia Romo
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/USUARIO/REPO/blob/entrega-final/main.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ialbornozur/IBM2101-G1-Entrega-Final/blob/entrega-final/main.ipynb)
 
 Se comparan cuatro formas de reconstruir un corte axial de cerebro (128×128) a partir de su sinograma simulado a baja dosis (1/10, 1/50 y 1/100 de $10^7$ cuentas): **FBP** (filtro rampa), **EMV/ML-EM**, una **U-Net** que estima la imagen de dosis normal, y **MAP-EM** que usa la salida de la U-Net como prior anclando la reconstrucción a los datos. Todo se evalúa por paciente sobre el conjunto UDPET.
 
