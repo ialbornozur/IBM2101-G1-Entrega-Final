@@ -1,0 +1,10 @@
+# Dependencias. Colab gratuito ya trae casi todas; main.ipynb ejecuta  pip install -r requirements.txt
+# ANTES DE ENTREGAR: reemplazar cada línea por la versión EXACTA impresa por la celda "Configuración" de main.ipynb
+# en la sesión de Colab donde se generaron los resultados (formato  paquete==versión).
+numpy
+scipy
+pandas
+scikit-image
+matplotlib
+torch
+pytest
