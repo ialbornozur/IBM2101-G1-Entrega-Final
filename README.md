@@ -28,6 +28,7 @@ assets/
   A_sparse.npz                matriz del sistema A (dispersa); si falta, el código la reconstruye (unos minutos)
   data_range.json             constante SCALE de normalización
 src/petld/
+  init.py
   config.py                   rutas y constantes (N_FULL, RHO, dosis, semillas, fuente de los datos)
   datos.py                    descarga con verificación, lectura y partición por paciente
   operador.py                 matriz A, adjunto exacto y proyector en GPU
@@ -39,7 +40,7 @@ src/petld/
   comparar_pareado.py         MAP-EM vs U-Net en validación (diferencias pareadas, bootstrap por pacientes)
   evaluacion.py               evaluación final en prueba (tablas, estadística, curvas)
   figuras.py                  figuras de ejemplos con imagen low-dose y mapas de error
-tests/                        verificaciones del código (datos sintéticos)
+cltests/                        verificaciones del código (datos sintéticos)
 preprocesamiento/             código que generó los datos (no se ejecuta en el notebook)
 results/                      figuras y tablas que genera main.ipynb
 ```
@@ -49,7 +50,7 @@ results/                      figuras y tablas que genera main.ipynb
 - **Fuente:** UDPET (*Ultra-low-dose PET*, uEXPLORER).https://udpet-challenge.github.io (requiere Data Transfer Agreement). Los datos no se incluyen en el repositorio.
 - **Cita:** Xue et al., *UDPET: Ultra-low Dose PET Imaging Challenge Dataset*, MICCAI 2025.
 - **Contenido usado:** 634 pacientes × 10 cortes axiales de cerebro con su sinograma, preprocesados por el equipo con `preprocesamiento/sinograma_cerebro.py`. Partición por paciente: 434 / 109 / 91 pacientes (4340 / 1090 / 910 cortes).
-- Licencia: *(completar según el acuerdo firmado)*.
+- **Licencia:**- **Licencia:** datos sujetos al Data Transfer Agreement (DTA) de UDPET; no se distribuyen bajo una licencia abierta. Formulario y condiciones en https://udpet-challenge.github.io.
 - **Tamaño del zip:** 667.8 MB.
 - **Cómo los obtiene el _notebook_:** El _notebook_ obtiene los datos mediante una carpeta de drive con link público que contienen los datos estudiados (sinogramas de cortes de cerebro)
 - **Obtención:** los sinogramas de cortes cerebrales (provenientes del conjunto UDPET) no se alojan directamente en el repositorio (acceso restringido), sino en un archivo comprimido (sinogramas_cerebro_udpet.zip, de 667.8 MB) disponible en Google Drive con permisos públicos de lectura («cualquier persona con el enlace»). Al ejecutar main.ipynb en Google Colab, el cuaderno descarga automáticamente este paquete mediante su identificador único (FILE_ID) utilizando la librería gdown (sin necesidad de montar cuentas personales de Drive ni ingresar credenciales), verifica su integridad, descomprime las particiones (PART1, PART2, PART3 y control) y las vincula al directorio de trabajo mediante enlaces simbólicos para garantizar una ejecución completamente reproducible con Run all.
