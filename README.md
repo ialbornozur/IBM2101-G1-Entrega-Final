@@ -40,7 +40,6 @@ src/petld/
   comparar_pareado.py         MAP-EM vs U-Net en validación (diferencias pareadas, bootstrap por pacientes)
   evaluacion.py               evaluación final en prueba (tablas, estadística, curvas)
   figuras.py                  figuras de ejemplos con imagen low-dose y mapas de error
-cltests/                        verificaciones del código (datos sintéticos)
 preprocesamiento/             código que generó los datos (no se ejecuta en el notebook)
 results/                      figuras y tablas que genera main.ipynb
 ```
