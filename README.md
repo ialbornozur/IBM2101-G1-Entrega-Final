@@ -72,29 +72,71 @@ results/                      figuras y tablas que genera main.ipynb
 | SciPy | almacenar la matriz dispersa $A$ |
 | NumPy, pandas, Matplotlib | cálculo, tablas y figuras |
 
-*(indicar si algún fragmento se adaptó de código de terceros: fuente y qué se modificó)*
+**Adaptación de código de terceros:** En base a las fórmulas de las fuentes de Green (1990) y Reader et al. (2021), se construyeron las funciones y archivos necesarios para aplicar el método EMV y MAP-EM en los sinogramas: `_x_em`, `mlem`, `beta_desde_lambda`, `mapem`, `phi_map`, `barrido_lambda.py`, `evauacion.py`. También, se utilizaron las fórmulas de la información de la base de datos UPDET implementada en el proyecto (Xue et al., 2025).
+
+La cita de cada una de las fuentes:
+- Green, P. J. (1990). On use of the EM algorithm for penalized likelihood estimation. Journal of the Royal Statistical Society: Series B (Methodological), 52(3), 443–452. https://doi.org/10.1111/j.2517-6161.1990.tb01798.x
+- Reader, A. J., Corda, G., Mehranian, A., da Costa-Luis, C., Ellis, S., & Schnabel, J. A. (2021). Deep learning for PET image reconstruction. IEEE Transactions on Radiation and Plasma Medical Sciences, 5(1), 1–25. https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9161006
+- Xue, S., Wang, H., Chen, Y., Liu, F., Zhu, H., Viscione, M., Guo, R., Rominger, A., Li, B., & Shi, K. (2025). UDPET: Ultra-low dose PET imaging challenge dataset. In Medical Image Computing and Computer Assisted Intervention – MICCAI 2025 (LNCS Vol. 15972, pp. 616–623). Springer Nature Switzerland. https://doi.org/10.1007/978-3-032-05169-1_59
 
 ## Correspondencia con el informe
+## Correspondencia con el informe
 
-| Figura / tabla del informe | Sección de `main.ipynb` | Archivo en `results/` |
-|---|---|---|
-| *(completar números del informe)* Baja dosis vs. dosis completa | 7 | `prueba/fig_ruido_ejemplo_prueba.png` |
-| Semiconvergencia del EMV (validación) | 5 | `validacion/semiconvergencia_gpu.png`, `validacion/resumen_emv_gpu.csv` |
-| Curvas de entrenamiento y U-Net en validación | 4 | `validacion/curvas_entrenamiento.png`, `validacion/resumen_unet_validacion.csv` |
-| Barrido de λ (validación) | 6 | `validacion/curvas_mapem_validacion.png`, `validacion/resumen_mapem_validacion.csv`, `validacion/comparacion_pareada.csv` |
-| Tabla principal (prueba) | 7 | `prueba/tabla_principal_prueba.csv` |
-| Comparaciones pareadas (prueba) | 7 | `prueba/comparaciones_pareadas_prueba.csv` |
-| Curvas por iteración (prueba) | 7 | `prueba/curvas_prueba.png` |
-| Reconstrucciones de ejemplo | 7 | `prueba/fig_ejemplos_prueba_*.png` |
-| Mapas de error | 7 | `prueba/fig_mapas_error_prueba_*.png` |
-| Verificaciones del código | 3 | salida de la sección 3 / `tests/` |
+La última columna indica si el elemento se incluyó en el informe. Los marcados con "No" los genera el notebook, pero se omitieron por espacio.
 
-## Protocolo (sin fugas)
+| Elemento | Parte del informe | Sección en `main.ipynb` | Archivo en `results/` | En el informe |
+|---|---|---|---|:---:|
+| Desempeño en prueba (SSIM y NRMSE) | Cuadro 1, sección 5 | 7 | `prueba/tabla_principal_prueba.csv` | Sí |
+| SSIM y NRMSE por iteración (prueba) | Figura 1, sección 5 | 7 | `prueba/curvas_prueba.png` | Sí |
+| Mapas de error, dosis 1/100 | Figura 2, sección 5 | 7 | `prueba/fig_mapas_error_prueba_1_100.png` | Sí |
+| Mapas de error, dosis 1/10 | — | 7 | `prueba/fig_mapas_error_prueba_1_10.png` | No |
+| Mapas de error, dosis 1/50 | — | 7 | `prueba/fig_mapas_error_prueba_1_50.png` | No |
+| Baja dosis vs. dosis completa | — | 7 | `prueba/fig_ruido_ejemplo_prueba.png` | No |
+| Reconstrucciones de ejemplo, dosis 1/10 | — | 7 | `prueba/fig_ejemplos_prueba_1_10.png` | No |
+| Reconstrucciones de ejemplo, dosis 1/50 | — | 7 | `prueba/fig_ejemplos_prueba_1_50.png` | No |
+| Reconstrucciones de ejemplo, dosis 1/100 | — | 7 | `prueba/fig_ejemplos_prueba_1_100.png` | No |
+| Comparaciones pareadas (prueba) | — | 7 | `prueba/comparaciones_pareadas_prueba.csv` | No |
+| Curvas de entrenamiento | — | 4 | `validacion/curvas_entrenamiento.png` | No |
+| U-Net en validación (tabla) | — | 4 | `validacion/resumen_unet_validacion.csv` | No |
+| Ejemplos de la U-Net | — | 4 | `validacion/ejemplos_unet_validacion.png` | No |
+| Semiconvergencia del EMV | — | 5 | `validacion/semiconvergencia_gpu.png` | No |
+| EMV en validación (tabla) | — | 5 | `validacion/resumen_emv_gpu.csv` | No |
+| Barrido de λ (curvas) | — | 6 | `validacion/curvas_mapem_validacion.png` | No |
+| Barrido de λ (tabla) | — | 6 | `validacion/resumen_mapem_validacion.csv` | No |
+| Verificaciones del código | — | 3 | Salida en pantalla (`tests/`) | No |
 
-La partición es por paciente. Los hiperparámetros se fijaron **solo con validación**: época de la U-Net (78), λ = 1, 100 iteraciones de MAP-EM y las iteraciones del EMV (17, 10 y 8, que minimizan el NRMSE medio del EMV en validación). El código de la evaluación en prueba no elige ni ajusta nada. `datos.cargar_grupo` rechaza el grupo de prueba (`tests/test_fuga.py`).
+## Protocolo
+
+La partición es por paciente. Los hiperparámetros se fijaron **solo con validación**: época de la U-Net (78), λ = 1, 100 iteraciones de MAP-EM y las iteraciones del EMV (17, 10 y 8, que minimizan el NRMSE medio del EMV en validación). El código de la evaluación en prueba no elige ni ajusta nada. `datos.cargar_grupo` rechaza el grupo de prueba.
 
 ## Modelos entrenados
 
-- **Pesos:** `assets/mejor.pt` (época 78 de 80; los mismos que produjeron los resultados del informe). Historial: `assets/historial_entrenamiento.csv`.
-- **Reentrenar:** `ENTRENAR = True` en `main.ipynb`. Hiperparámetros: 80 épocas, lote 16, AdamW (lr 1e-3, weight decay 1e-4), decaimiento coseno, recorte de gradiente 1,0, pérdida L1 en la máscara, dosis log-uniforme en [1/100, 1/10] y ruido de Poisson nuevo en cada lote, volteo izquierda-derecha, semilla 0. 1.926.721 parámetros.
-- **Hardware y tiempo de entrenamiento:** *(completar: GPU de Colab y duración medida; la columna `seg` del historial da el tiempo por época)*.
+**Pesos entregados:** `assets/mejor.pt`. Corresponden a la época 78 de 80, que es la de menor NRMSE promedio en validación (109 pacientes y 3 dosis, con ruido fijo). El historial por época está en `assets/historial_entrenamiento.csv`.
+
+**Uso:** por defecto (`ENTRENAR = False`), `main.ipynb` carga estos pesos. Con `ENTRENAR = True`, entrena la red desde cero.
+
+### Modelo
+U-Net de 4 niveles con 1.926.721 parámetros. Recibe dos canales (la FBP de baja dosis y un canal que codifica el nivel de dosis) y estima la imagen de dosis completa.
+
+### Datos de entrenamiento
+- 434 pacientes (4.340 cortes), distintos de los de validación y prueba.
+- En cada lote se sortea una dosis entre 1/100 y 1/10 (distribución log-uniforme) y se genera ruido de Poisson nuevo.
+- Como aumento de datos, las imágenes se voltean al azar de izquierda a derecha.
+
+### Hiperparámetros
+| Parámetro | Valor |
+|---|---|
+| Épocas | 80 |
+| Tamaño de lote | 16 |
+| Optimizador | AdamW |
+| Tasa de aprendizaje inicial | 0,001, con decaimiento coseno |
+| Weight decay | 0,0001 |
+| Recorte de gradiente | 1,0 |
+| Función de pérdida | L1 dentro de la máscara circular |
+| Semilla | 0 |
+
+El ruido y las dosis de entrenamiento son aleatorios, por lo que al reentrenar no se obtendrán exactamente los mismos pesos.
+
+### Hardware y tiempo de entrenamiento
+- **GPU:** NVIDIA T4 (Google Colab).
+- **Tiempo total:** ≈ 90 segundos por época, que equivalen a ≈ 2 horas de entrenamiento.
