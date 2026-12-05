@@ -80,9 +80,8 @@ La cita de cada una de las fuentes:
 - Xue, S., Wang, H., Chen, Y., Liu, F., Zhu, H., Viscione, M., Guo, R., Rominger, A., Li, B., & Shi, K. (2025). UDPET: Ultra-low dose PET imaging challenge dataset. In Medical Image Computing and Computer Assisted Intervention – MICCAI 2025 (LNCS Vol. 15972, pp. 616–623). Springer Nature Switzerland. https://doi.org/10.1007/978-3-032-05169-1_59
 
 ## Correspondencia con el informe
-## Correspondencia con el informe
 
-La última columna indica si el elemento se incluyó en el informe. Los marcados con "No" los genera el notebook, pero se omitieron por espacio.
+La última columna indica si el elemento se incluyó en el informe. Los marcados con "No" los genera el notebook, pero se omitieron por límite de páginas en el informe (se priorizaron los resultados más relevantes y representativos).
 
 | Elemento | Parte del informe | Sección en `main.ipynb` | Archivo en `results/` | En el informe |
 |---|---|---|---|:---:|
