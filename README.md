@@ -14,6 +14,7 @@ Se comparan cuatro formas de reconstruir un corte axial de cerebro (128×128) a 
 
 - **Entorno:** Colab gratuito, GPU (T4). **Tiempo estimado de la ejecución por defecto:** *(completar con el valor medido en una sesión nueva)*.
 - **Variable `ENTRENAR`** (primera celda): `False` (por defecto) carga los pesos entregados en `assets/mejor.pt` y evalúa; `True` reentrena la U-Net con el mismo código (80 épocas; requiere descargar además el grupo de entrenamiento). La ejecución por defecto omite **solo** el entrenamiento: evalúa la U-Net, ejecuta EMV y MAP-EM y genera todas las figuras y tablas.
+- **Tiempo estimado del código completo:** Entre 14 y 18 minutos.
 
 ## Estructura del repositorio
 
